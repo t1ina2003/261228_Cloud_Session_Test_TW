@@ -1,7 +1,7 @@
 import hashlib, sys, time, pathlib
 lane = sys.argv[1]
 t0 = time.time()
-h = hashlib.pbkdf2_hmac('sha256', f'lane-{lane}'.encode(), b'cloud-session-test', 6_000_000)
+h = hashlib.pbkdf2_hmac('sha256', f'lane-{lane}'.encode(), b'cloud-session-test', 10_000_000)
 dt = time.time() - t0
 pathlib.Path('results').mkdir(exist_ok=True)
 pathlib.Path(f'results/lane-{lane}.txt').write_text(
